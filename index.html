@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Album Design | Islam Gouri</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#080808;
+    color:white;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(0,0,0,.92);
+    border-bottom:1px solid #333;
+}
+
+.navbar{
+    min-height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    letter-spacing:3px;
+}
+
+.logo span{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo small{
+    font-size:9px;
+    color:#d4af37;
+    letter-spacing:4px;
+}
+
+nav{
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+.menu{
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:28px;
+}
+
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 20px 60px;
+    background:
+    radial-gradient(circle at center,#302500 0%,#0b0b0b 42%,#000 100%);
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero small{
+    color:#d4af37;
+    letter-spacing:6px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:clamp(55px,10vw,110px);
+    line-height:.95;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:#d4af37;
+}
+
+.hero p{
+    color:#ccc;
+    font-size:18px;
+    max-width:650px;
+    margin:25px auto;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.btn{
+    padding:14px 30px;
+    border-radius:5px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.gold{
+    background:#d4af37;
+    color:#000;
+}
+
+.gold:hover{
+    transform:translateY(-4px);
+}
+
+.outline{
+    border:1px solid #d4af37;
+    color:#d4af37;
+}
+
+.outline:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+
+/* COMMON SECTION */
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title small{
+    color:#d4af37;
+    letter-spacing:5px;
+}
+
+.section-title h2{
+    font-size:clamp(35px,5vw,55px);
+    margin-top:12px;
+}
+
+
+/* ABOUT */
+
+.about{
+    background:#0d0d0d;
+}
+
+.about-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-image{
+    height:430px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #333;
+    background:#151515;
+}
+
+.about-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.about-text h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#aaa;
+    font-size:17px;
+    line-height:1.9;
+}
+
+
+/* SERVICES */
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#151515;
+    border:1px solid #292929;
+    padding:40px 25px;
+    text-align:center;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#d4af37;
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#999;
+}
+
+
+/* GALLERY */
+
+.gallery{
+    background:#0d0d0d;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-item{
+    height:300px;
+    overflow:hidden;
+    border-radius:10px;
+    border:1px solid #333;
+    background:#151515;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    color:#aaa;
+    margin:15px auto;
+}
+
+.contact-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.contact-buttons a{
+    min-width:150px;
+    padding:14px 25px;
+    border:1px solid #444;
+    border-radius:5px;
+    transition:.3s;
+}
+
+.contact-buttons a:hover{
+    border-color:#d4af37;
+    color:#d4af37;
+    transform:translateY(-3px);
+}
+
+
+/* FOOTER */
+
+footer{
+    background:#000;
+    border-top:1px solid #222;
+    text-align:center;
+    padding:45px 20px;
+}
+
+footer p{
+    color:#777;
+    margin-top:10px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#050505;
+        flex-direction:column;
+        gap:0;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    nav a{
+        padding:16px 25px;
+        border-bottom:1px solid #222;
+    }
+
+    .menu{
+        display:block;
+        cursor:pointer;
+    }
+
+    .about-box{
+        grid-template-columns:1fr;
+    }
+
+    .about-image{
+        height:300px;
+    }
+
+    .about-text h2{
+        font-size:34px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery-item{
+        height:200px;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+}
+
+@media(max-width:480px){
+
+    .gallery-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item{
+        height:280px;
+    }
+
+    section{
+        padding:75px 0;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<header>
+<div class="container navbar">
+
+<div class="logo">
+<span>DIAMOND</span>
+<small>ALBUM DESIGN</small>
+</div>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<button class="menu" onclick="menu()">☰</button>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<small>WELCOME TO</small>
+
+<h1>
+Diamond<br>
+<span>Album Design</span>
+</h1>
+
+<p>
+Premium Wedding Album Designer by
+<strong>Islam Gouri</strong>.
+Beautiful designs for your most special memories.
+</p>
+
+<div class="buttons">
+
+<a class="btn gold"
+href="https://wa.me/919024013937"
+target="_blank">
+WhatsApp Now
+</a>
+
+<a class="btn outline" href="#gallery">
+View Gallery
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container">
+
+<div class="about-box">
+
+<div class="about-image">
+
+<img src="images/about.jpg" alt="Diamond Album Design">
+
+</div>
+
+<div class="about-text">
+
+<div class="section-title" style="text-align:left;margin-bottom:20px">
+
+<small>ABOUT US</small>
+
+<h2>Creating Beautiful Memories</h2>
+
+</div>
+
+<p>
+Diamond Album Design creates beautiful and creative
+wedding album layouts with a modern and premium touch.
+Every album is designed to make your special memories
+look even more beautiful.
+</p>
+
+<br>
+
+<p>
+<strong>Designer: Islam Gouri</strong>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+
+<small>OUR SERVICES</small>
+
+<h2>What We Do</h2>
+
+</div>
+
+<div class="service-grid">
+
+<div class="card">
+
+<div class="icon">💍</div>
+
+<h3>Wedding Album</h3>
+
+<p>
+Elegant and creative wedding album designs
+for your special day.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📸</div>
+
+<h3>Photo Editing</h3>
+
+<p>
+Professional photo editing and album
+page finishing.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">✨</div>
+
+<h3>Creative Design</h3>
+
+<p>
+Modern cinematic layouts with a premium
+look and feel.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+
+<small>OUR WORK</small>
+
+<h2>Album Gallery</h2>
+
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<img src="images/g1.jpg" alt="Wedding Album 1">
+</div>
+
+<div class="gallery-item">
+<img src="images/g2.jpg" alt="Wedding Album 2">
+</div>
+
+<div class="gallery-item">
+<img src="images/g3.jpg" alt="Wedding Album 3">
+</div>
+
+<div class="gallery-item">
+<img src="images/g4.jpg" alt="Wedding Album 4">
+</div>
+
+<div class="gallery-item">
+<img src="images/g5.jpg" alt="Wedding Album 5">
+</div>
+
+<div class="gallery-item">
+<img src="images/g6.jpg" alt="Wedding Album 6">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+<div class="section-title">
+
+<small>GET IN TOUCH</small>
+
+<h2>Let's Create Something Beautiful</h2>
+
+</div>
+
+<p>
+Contact Islam Gouri for wedding album designing.
+</p>
+
+<div class="contact-buttons">
+
+<a href="https://wa.me/919024013937" target="_blank">
+💬 WhatsApp
+</a>
+
+<a href="https://www.instagram.com/designer_islam_issu_/" target="_blank">
+📷 Instagram
+</a>
+
+<a href="https://www.youtube.com/@DIAMONDALBUMDESIGN" target="_blank">
+▶ YouTube
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="logo" style="align-items:center">
+
+<span>DIAMOND</span>
+<small>ALBUM DESIGN</small>
+
+</div>
+
+<p>
+© 2026 Diamond Album Design
+</p>
+
+<p>
+Designed for Islam Gouri
+</p>
+
+</footer>
+
+
+<script>
+
+function menu(){
+
+    document.getElementById("nav").classList.toggle("active");
+
+}
+
+document.querySelectorAll("nav a").forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        document.getElementById("nav").classList.remove("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
